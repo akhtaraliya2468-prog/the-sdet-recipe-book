@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The SDET Recipe Book 2026 — TestMu AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2563eb;
+    --purple: #7c3aed;
+    --green: #059669;
+    --mint: #06d6a0;
+    --orange: #d97706;
+    --red: #dc2626;
+    --cyan: #0891b2;
+    --dark: #0f172a;
+    --text: #1e293b;
+    --muted: #475569;
+    --light-muted: #64748b;
+    --bg: #f8fafc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== FLOATING AGENTS ===== */
+  .floating-agents {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .agent {
+    position: absolute;
+    opacity: 0.07;
+    font-size: 40px;
+    animation: floatAgent 20s ease-in-out infinite;
+  }
+
+  .agent:nth-child(1) { top: 5%; left: 3%; animation-delay: 0s; animation-duration: 22s; }
+  .agent:nth-child(2) { top: 15%; right: 5%; animation-delay: -3s; animation-duration: 18s; }
+  .agent:nth-child(3) { top: 30%; left: 8%; animation-delay: -6s; animation-duration: 25s; }
+  .agent:nth-child(4) { top: 45%; right: 3%; animation-delay: -9s; animation-duration: 20s; }
+  .agent:nth-child(5) { top: 60%; left: 5%; animation-delay: -12s; animation-duration: 23s; }
+  .agent:nth-child(6) { top: 75%; right: 8%; animation-delay: -15s; animation-duration: 19s; }
+  .agent:nth-child(7) { top: 85%; left: 10%; animation-delay: -4s; animation-duration: 21s; }
+  .agent:nth-child(8) { top: 25%; left: 50%; animation-delay: -7s; animation-duration: 24s; }
+  .agent:nth-child(9) { top: 55%; left: 40%; animation-delay: -11s; animation-duration: 17s; }
+  .agent:nth-child(10) { top: 90%; right: 15%; animation-delay: -2s; animation-duration: 26s; }
+
+  @keyframes floatAgent {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-30px) rotate(5deg); }
+    50% { transform: translateY(-15px) rotate(-3deg); }
+    75% { transform: translateY(-40px) rotate(4deg); }
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(170deg, #f0f4ff 0%, #e8ecf8 30%, #f0e6ff 60%, #e6fff5 100%);
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(99,102,241,0.06) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+  }
+
+  .hero-blob.b1 { width: 500px; height: 500px; background: rgba(99,102,241,0.12); top: -150px; right: -100px; }
+  .hero-blob.b2 { width: 400px; height: 400px; background: rgba(6,214,160,0.1); bottom: -100px; left: -100px; }
+  .hero-blob.b3 { width: 300px; height: 300px; background: rgba(124,58,237,0.08); top: 50%; left: 20%; }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(99,102,241,0.15);
+    border-radius: 30px;
+    padding: 10px 24px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+
+  .hero-badge .pulse-dot {
+    width: 8px; height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+  }
+
+  /* Robot Agent - Hero */
+  .hero-robot {
+    width: 120px;
+    height: 140px;
+    margin: 0 auto 30px;
+    position: relative;
+    animation: heroFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hr-antenna { width: 4px; height: 18px; background: linear-gradient(180deg, #94a3b8, #64748b); margin: 0 auto 0; border-radius: 2px; position: relative; }
+  .hr-antenna::after { content: ''; position: absolute; top: -8px; left: -6px; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #7c3aed); box-shadow: 0 0 16px rgba(59,130,246,0.5); }
+
+  .hr-head {
+    width: 80px; height: 64px; margin: 0 auto;
+    background: linear-gradient(160deg, #f1f5f9, #e2e8f0);
+    border-radius: 22px 22px 18px 18px;
+    border: 3px solid #cbd5e1;
+    position: relative;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08), inset 0 2px 4px rgba(255,255,255,0.8);
+  }
+
+  .hr-visor {
+    position: absolute; top: 14px; left: 10px; right: 10px; height: 28px;
+    background: linear-gradient(180deg, #1e293b, #334155);
+    border-radius: 12px; border: 2px solid #475569;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
+    display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 12px;
+  }
+
+  .hr-eye {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #4ade80, #06d6a0);
+    box-shadow: 0 0 12px rgba(6,214,160,0.7);
+    animation: blink 4s ease infinite;
+  }
+
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); }
+  }
+
+  .hr-mouth {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 3px;
+  }
+  .hr-mouth span { width: 3px; height: 6px; background: #94a3b8; border-radius: 1px; }
+  .hr-mouth span:nth-child(2), .hr-mouth span:nth-child(4) { height: 9px; }
+
+  .hr-ear {
+    position: absolute; top: 22px; width: 12px; height: 24px;
+    background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+    border: 2px solid #94a3b8;
+  }
+  .hr-ear.l { left: -10px; border-radius: 6px 0 0 6px; }
+  .hr-ear.r { right: -10px; border-radius: 0 6px 6px 0; }
+  .hr-ear::after { content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: #3b82f6; box-shadow: 0 0 6px rgba(59,130,246,0.6); }
+
+  .hr-body {
+    width: 66px; height: 36px; margin: 6px auto 0;
+    background: linear-gradient(160deg, #e2e8f0, #cbd5e1);
+    border-radius: 14px 14px 10px 10px;
+    border: 3px solid #94a3b8;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .hr-core {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 20px; height: 20px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #93c5fd, #3b82f6);
+    border: 2px solid #2563eb;
+    box-shadow: 0 0 14px rgba(59,130,246,0.5);
+    animation: coreGlow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes coreGlow {
+    0% { box-shadow: 0 0 14px rgba(59,130,246,0.5); }
+    100% { box-shadow: 0 0 24px rgba(59,130,246,0.8); }
+  }
+
+  .hr-arm {
+    position: absolute; top: 4px; width: 14px; height: 32px;
+    background: linear-gradient(180deg, #94a3b8, #78909c);
+    border-radius: 6px; border: 2px solid #78909c;
+  }
+  .hr-arm.l { left: -18px; transform: rotate(10deg); }
+  .hr-arm.r { right: -18px; transform: rotate(-10deg); }
+  .hr-arm::after { content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); width: 12px; height: 10px; background: #78909c; border-radius: 4px 4px 6px 6px; border: 1.5px solid #607d8b; }
+
+  .hero-title {
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    letter-spacing: -2px;
+    color: var(--dark);
+  }
+
+  .hero-title .grad {
+    background: linear-gradient(135deg, var(--blue), var(--purple), var(--mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 20px;
+    color: var(--muted);
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 18px;
+    padding: 18px 28px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .stat-num { font-size: 30px; font-weight: 900; color: var(--blue); }
+  .stat-label { font-size: 11px; font-weight: 700; color: var(--light-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 2px; }
+
+  .hero-authors {
+    font-size: 14px; color: var(--light-muted); font-weight: 500;
+  }
+  .hero-authors span { color: var(--purple); font-weight: 700; }
+
+  .hero-brand { display: flex; align-items: center; gap: 12px; justify-content: center; margin-top: 24px; }
+
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 12px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-mark::before { content: ''; position: absolute; inset: -2px; border-radius: 14px; background: linear-gradient(135deg, #3b82f6, #7c3aed, #06d6a0); z-index: 0; }
+  .brand-mark-inner {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .brand-mark-inner svg { width: 24px; height: 24px; }
+  .brand-text { font-size: 20px; font-weight: 900; color: var(--dark); }
+  .brand-text .ai { background: linear-gradient(135deg, #3b82f6, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: scrollBounce 2s ease-in-out infinite;
+    z-index: 2;
+  }
+  .scroll-hint span { font-size: 12px; color: var(--light-muted); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+  .scroll-arrow { width: 24px; height: 24px; border-right: 2px solid var(--light-muted); border-bottom: 2px solid var(--light-muted); transform: rotate(45deg); }
+  @keyframes scrollBounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+  /* ===== NAV BAR (sticky) ===== */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(248,250,252,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav a {
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .nav a:hover {
+    background: rgba(99,102,241,0.06);
+    color: var(--blue);
+    border-color: rgba(99,102,241,0.12);
+  }
+
+  .nav a .nav-emoji { margin-right: 6px; }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .section-badge.red { background: #fef2f2; color: #dc2626; }
+  .section-badge.blue { background: #eff6ff; color: #2563eb; }
+  .section-badge.orange { background: #fffbeb; color: #d97706; }
+  .section-badge.purple { background: #f5f3ff; color: #7c3aed; }
+  .section-badge.green { background: #ecfdf5; color: #059669; }
+
+  .section-title {
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--light-muted);
+    font-weight: 500;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* Divider between sections */
+  .section-divider {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .section-divider hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent);
+  }
+
+  /* ===== RECIPE CARDS ===== */
+  .recipe {
+    background: #fff;
+    border-radius: 24px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.03);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .recipe:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  }
+
+  .recipe::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px; height: 100%;
+  }
+
+  .recipe.r-blue::before { background: linear-gradient(180deg, #3b82f6, #2563eb); }
+  .recipe.r-purple::before { background: linear-gradient(180deg, #7c3aed, #6d28d9); }
+  .recipe.r-green::before { background: linear-gradient(180deg, #06d6a0, #059669); }
+  .recipe.r-orange::before { background: linear-gradient(180deg, #f59e0b, #d97706); }
+  .recipe.r-red::before { background: linear-gradient(180deg, #ef4444, #dc2626); }
+  .recipe.r-cyan::before { background: linear-gradient(180deg, #06b6d4, #0891b2); }
+
+  .recipe-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .r-icon {
+    width: 54px; height: 54px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .r-icon.blue { background: #eff6ff; }
+  .r-icon.purple { background: #f5f3ff; }
+  .r-icon.green { background: #ecfdf5; }
+  .r-icon.orange { background: #fffbeb; }
+  .r-icon.red { background: #fef2f2; }
+  .r-icon.cyan { background: #ecfeff; }
+
+  .r-name { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 2px; }
+
+  .r-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .r-tag.blue { color: #3b82f6; }
+  .r-tag.purple { color: #7c3aed; }
+  .r-tag.green { color: #059669; }
+  .r-tag.orange { color: #d97706; }
+  .r-tag.red { color: #dc2626; }
+  .r-tag.cyan { color: #0891b2; }
+
+  .r-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .r-body strong { color: var(--dark); font-weight: 700; }
+
+  /* Steps */
+  .steps {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .steps li strong { color: var(--dark); }
+
+  .step-num {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+    flex-shrink: 0; margin-top: 2px;
+    color: #fff;
+  }
+
+  .step-num.blue { background: #3b82f6; }
+  .step-num.purple { background: #7c3aed; }
+  .step-num.green { background: #059669; }
+  .step-num.orange { background: #d97706; }
+  .step-num.red { background: #dc2626; }
+
+  /* Villain Grid */
+  .villain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .villain {
+    background: #fff;
+    border: 1px solid rgba(239,68,68,0.1);
+    border-radius: 20px;
+    padding: 28px 22px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .villain:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(239,68,68,0.08);
+    border-color: rgba(239,68,68,0.2);
+  }
+
+  .villain .v-icon { font-size: 42px; margin-bottom: 14px; }
+  .villain .v-name { font-size: 16px; font-weight: 800; color: #dc2626; margin-bottom: 8px; }
+  .villain .v-desc { font-size: 13px; color: var(--muted); line-height: 1.5; font-weight: 500; }
+
+  /* Quote */
+  .quote {
+    background: linear-gradient(135deg, #f5f3ff, #eff6ff);
+    border-left: 5px solid var(--purple);
+    border-radius: 0 20px 20px 0;
+    padding: 28px 36px;
+    margin: 28px 0;
+  }
+
+  .quote p {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .quote .author {
+    font-size: 14px;
+    color: var(--purple);
+    font-weight: 700;
+    margin-top: 10px;
+    font-style: normal;
+  }
+
+  /* Tip */
+  .tip {
+    background: #ecfdf5;
+    border: 1px solid rgba(6,214,160,0.2);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-top: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .tip .tip-icon { font-size: 20px; flex-shrink: 0; }
+  .tip .tip-text { font-size: 14px; color: #047857; font-weight: 600; line-height: 1.55; }
+
+  /* Code Block */
+  .code {
+    background: #0f172a;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-top: 18px;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #94a3b8;
+    overflow-x: auto;
+  }
+
+  .code .cm { color: #475569; }
+  .code .kw { color: #a78bfa; }
+  .code .str { color: #34d399; }
+  .code .fn { color: #60a5fa; }
+  .code .wr { color: #fbbf24; }
+
+  /* Checklist */
+  .checklist { list-style: none; margin-top: 14px; }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .checklist li strong { color: var(--dark); }
+
+  .check {
+    width: 24px; height: 24px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  .check.pass { background: #dcfce7; color: #16a34a; }
+  .check.fail { background: #fef2f2; color: #dc2626; }
+  .check.todo { background: #eff6ff; color: #2563eb; }
+
+  /* Mini agents scattered in sections */
+  .mini-agent {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  /* ===== CTA / FOOTER ===== */
+  .cta-section {
+    background: linear-gradient(170deg, #f0f4ff, #e8f5e9, #f5f3ff);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-title {
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 14px;
+  }
+
+  .cta-title .grad {
+    background: linear-gradient(135deg, var(--blue), var(--purple), var(--mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cta-desc {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 550px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  .cta-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: #fff;
+    border: 2px solid rgba(37,211,102,0.2);
+    border-radius: 24px;
+    padding: 28px 40px;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.08);
+    text-decoration: none;
+    color: var(--dark);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .cta-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.12);
+  }
+
+  .cta-card .cta-icon { font-size: 42px; }
+
+  .cta-card .cta-text { text-align: left; }
+  .cta-card .cta-heading { font-size: 20px; font-weight: 800; color: #16a34a; margin-bottom: 4px; }
+  .cta-card .cta-link { font-size: 14px; color: #059669; font-weight: 600; word-break: break-all; }
+
+  .cta-count {
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--light-muted);
+    font-weight: 600;
+  }
+  .cta-count span { color: #16a34a; font-weight: 800; }
+
+  .footer {
+    background: var(--dark);
+    padding: 40px;
+    text-align: center;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.8;
+  }
+
+  .footer strong { color: #94a3b8; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero-title { font-size: 44px; }
+    .section-title { font-size: 30px; }
+    .villain-grid { grid-template-columns: 1fr; }
+    .section { padding: 50px 20px; }
+    .recipe { padding: 24px; }
+    .hero-stats { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating Agent Background -->
+<div class="floating-agents">
+  <div class="agent">🤖</div>
+  <div class="agent">🧠</div>
+  <div class="agent">⚡</div>
+  <div class="agent">🔍</div>
+  <div class="agent">🚀</div>
+  <div class="agent">🛡️</div>
+  <div class="agent">📡</div>
+  <div class="agent">🎯</div>
+  <div class="agent">🔬</div>
+  <div class="agent">💡</div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-blob b3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span class="pulse-dot"></span> TestMu AI Talent Community</div>
+
+    <div class="hero-robot">
+      <div class="hr-antenna"></div>
+      <div class="hr-head">
+        <div class="hr-visor">
+          <div class="hr-eye"></div>
+          <div class="hr-eye"></div>
+        </div>
+        <div class="hr-mouth"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="hr-ear l"></div>
+        <div class="hr-ear r"></div>
+      </div>
+      <div class="hr-body">
+        <div class="hr-core"></div>
+        <div class="hr-arm l"></div>
+        <div class="hr-arm r"></div>
+      </div>
+    </div>
+
+    <h1 class="hero-title">The <span class="grad">SDET</span><br>Recipe Book</h1>
+    <p class="hero-sub">A hands-on field guide for modern quality engineers — from invisible bugs to AI-powered testing systems</p>
+
+    <div class="hero-stats">
+      <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Recipes</div></div>
+      <div class="stat-card"><div class="stat-num">15+</div><div class="stat-label">Techniques</div></div>
+      <div class="stat-card"><div class="stat-num">2026</div><div class="stat-label">Edition</div></div>
+    </div>
+
+    <div class="hero-authors">Curated by <span>Prajesh</span> & <span>Shreyansh</span> — The Quality Truth-Tellers</div>
+
+    <div class="hero-brand">
+      <div class="brand-mark">
+        <div class="brand-mark-inner">
+          <svg viewBox="0 0 40 40" fill="none"><rect x="8" y="6" width="24" height="5" rx="2" fill="url(#hg)"/><rect x="16" y="6" width="8" height="22" rx="2" fill="url(#hg)"/><circle cx="12" cy="32" r="3" fill="#06d6a0"/><circle cx="20" cy="32" r="3" fill="#3b82f6"/><circle cx="28" cy="32" r="3" fill="#7c3aed"/><defs><linearGradient id="hg" x1="8" y1="6" x2="32" y2="28"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
+        </div>
+      </div>
+      <div class="brand-text">TestMu <span class="ai">AI</span></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ===== STICKY NAV ===== -->
+<nav class="nav">
+  <a href="#recipe1"><span class="nav-emoji">🎭</span>Bug Gang</a>
+  <a href="#recipe2"><span class="nav-emoji">🧠</span>Evolution</a>
+  <a href="#recipe3"><span class="nav-emoji">📊</span>Log Intel</a>
+  <a href="#recipe4"><span class="nav-emoji">🚀</span>Ship It</a>
+  <a href="#recipe5"><span class="nav-emoji">📋</span>Cheat Sheet</a>
+  <a href="#community"><span class="nav-emoji">💬</span>Join Community</a>
+</nav>
+
+<!-- ===== RECIPE 01: INVISIBLE BUG GANG ===== -->
+<section class="section" id="recipe1">
+  <div class="section-header">
+    <div class="section-badge red">RECIPE 01</div>
+    <h2 class="section-title">The Invisible Bug Gang</h2>
+    <p class="section-sub">Your CI is green. But your product is totally lying to you.</p>
+  </div>
+
+  <div class="villain-grid">
+    <div class="villain">
+      <div class="v-icon">🎭</div>
+      <div class="v-name">The Sneaky Pass</div>
+      <div class="v-desc">Dashboard is bright green. Users are screaming in production. Tests pass, product fails.</div>
+    </div>
+    <div class="villain">
+      <div class="v-icon">📋</div>
+      <div class="v-name">The Compliance Trap</div>
+      <div class="v-desc">Tests that check boxes and follow scripts but completely ignore real-world chaos.</div>
+    </div>
+    <div class="villain">
+      <div class="v-icon">👻</div>
+      <div class="v-name">Hidden Villains</div>
+      <div class="v-desc">Latency spikes and edge cases lurking in the shadows, waiting for high traffic.</div>
+    </div>
+  </div>
+
+  <div class="recipe r-red">
+    <div class="recipe-head">
+      <div class="r-icon red">🔍</div>
+      <div><div class="r-name">How to Catch the Invisible Bugs</div><div class="r-tag red">Detection Recipe</div></div>
+    </div>
+    <div class="r-body"><strong>The problem:</strong> Your tests are passing, but they're testing the wrong things. They validate code logic in a vacuum — not the real user experience.</div>
+    <ul class="steps">
+      <li><span class="step-num red">1</span><span><strong>Stop trusting green dashboards blindly.</strong> Cross-reference CI results with production error logs and user feedback.</span></li>
+      <li><span class="step-num red">2</span><span><strong>Add chaos to your test suite.</strong> Introduce latency, partial failures, and edge cases — test under stress.</span></li>
+      <li><span class="step-num red">3</span><span><strong>Test the experience, not just the code.</strong> Does the page feel fast? Does the flow make sense?</span></li>
+      <li><span class="step-num red">4</span><span><strong>Monitor after deploy.</strong> Production monitoring is part of your test strategy — not an afterthought.</span></li>
+    </ul>
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <span class="tip-text">Pro Tip: If your test suite has never caught a real production bug, it's not a test suite — it's a comfort blanket.</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><hr></div>
+
+<!-- ===== RECIPE 02: SDET EVOLUTION ===== -->
+<section class="section" id="recipe2">
+  <div class="section-header">
+    <div class="section-badge blue">RECIPE 02</div>
+    <h2 class="section-title">The SDET Evolution 2026</h2>
+    <p class="section-sub">From script writers to system architects — the transformation recipe.</p>
+  </div>
+
+  <div class="recipe r-blue">
+    <div class="recipe-head">
+      <div class="r-icon blue">🧠</div>
+      <div><div class="r-name">Not Just Scripting Anymore</div><div class="r-tag blue">Mindset Shift</div></div>
+    </div>
+    <div class="r-body">We're building the <strong>brain</strong>, not just the hands. Shifting from rigid scripts to <strong>intelligent quality systems</strong> that learn, adapt, and predict failures.</div>
+    <ul class="steps">
+      <li><span class="step-num blue">1</span><span>Move beyond record-and-playback. Design test architectures that scale with your product.</span></li>
+      <li><span class="step-num blue">2</span><span>Treat your test framework as a product — with its own roadmap, tech debt, and users.</span></li>
+      <li><span class="step-num blue">3</span><span>Invest in self-healing tests that adapt to UI changes using AI-powered locators.</span></li>
+    </ul>
+  </div>
+
+  <div class="recipe r-purple">
+    <div class="recipe-head">
+      <div class="r-icon purple">📡</div>
+      <div><div class="r-name">Signal Interpreters</div><div class="r-tag purple">AI Quality Intelligence</div></div>
+    </div>
+    <div class="r-body">Turning AI "noise" into actual <strong>quality truth</strong>. Understand the <strong>'why'</strong> behind the failure and correlate patterns across the entire system.</div>
+    <ul class="steps">
+      <li><span class="step-num purple">1</span><span>Use AI to analyze test failure patterns — random or systemic root cause?</span></li>
+      <li><span class="step-num purple">2</span><span>Build dashboards that show failure trends, not just pass/fail counts.</span></li>
+      <li><span class="step-num purple">3</span><span>Correlate test failures with deployments, config changes, and infra shifts.</span></li>
+    </ul>
+  </div>
+
+  <div class="recipe r-green">
+    <div class="recipe-head">
+      <div class="r-icon green">🏗️</div>
+      <div><div class="r-name">System Architects</div><div class="r-tag green">Ownership Upgrade</div></div>
+    </div>
+    <div class="r-body">From code-checkers to <strong>system-owners</strong>. The 2026 SDET bridges the gap between raw data and quality insights. You <strong>own quality end-to-end</strong>.</div>
+    <ul class="steps">
+      <li><span class="step-num green">1</span><span>Own the observability stack — logs, metrics, traces are your new test assertions.</span></li>
+      <li><span class="step-num green">2</span><span>Participate in architecture reviews — quality starts at design, not after code.</span></li>
+      <li><span class="step-num green">3</span><span>Think in systems, not test cases. Map failure domains, not just test scenarios.</span></li>
+    </ul>
+  </div>
+
+  <div class="quote">
+    <p>"AI is not a threat. It's a multiplier. System knowledge + AI fluency is the new baseline."</p>
+    <div class="author">— Prajesh & Shreyansh, Leading the Charge</div>
+  </div>
+</section>
+
+<div class="section-divider"><hr></div>
+
+<!-- ===== RECIPE 03: LOG INTELLIGENCE ===== -->
+<section class="section" id="recipe3">
+  <div class="section-header">
+    <div class="section-badge orange">RECIPE 03</div>
+    <h2 class="section-title">Log Intelligence or Bust</h2>
+    <p class="section-sub">If it's not in the logs, did it even happen?</p>
+  </div>
+
+  <div class="recipe r-orange">
+    <div class="recipe-head">
+      <div class="r-icon orange">📊</div>
+      <div><div class="r-name">Beyond Assertions</div><div class="r-tag orange">Deep Visibility</div></div>
+    </div>
+    <div class="r-body">Moving past simple <strong>pass/fail</strong> to deep system visibility. Assertions tell you <em>what</em> broke. Logs tell you <strong>why, when, and how often.</strong></div>
+    <ul class="steps">
+      <li><span class="step-num orange">1</span><span><strong>Structured logging is non-negotiable.</strong> JSON logs with trace IDs, timestamps, context.</span></li>
+      <li><span class="step-num orange">2</span><span><strong>Correlate across services.</strong> A user action may touch 10 microservices — your logs should tell that story.</span></li>
+      <li><span class="step-num orange">3</span><span><strong>Build log-based test assertions.</strong> Validate the log trail — not just the HTTP response.</span></li>
+    </ul>
+  </div>
+
+  <div class="recipe r-cyan">
+    <div class="recipe-head">
+      <div class="r-icon cyan">🤖</div>
+      <div><div class="r-name">AI-Powered Pattern Detection</div><div class="r-tag cyan">Predictive Quality</div></div>
+    </div>
+    <div class="r-body">Spotting the <strong>"weird stuff"</strong> and correlating failure patterns across environments <strong>before they hit production.</strong></div>
+    <ul class="steps">
+      <li><span class="step-num blue">1</span><span>Use anomaly detection on log streams — catch the 2AM latency spike before your users.</span></li>
+      <li><span class="step-num blue">2</span><span>Train models on failure history — let AI predict which deployments are risky.</span></li>
+      <li><span class="step-num blue">3</span><span>Smart alerts on patterns, not thresholds. "3 similar errors in 5 min" beats "count > 100".</span></li>
+    </ul>
+    <div class="code">
+      <span class="cm">// Recipe: AI-powered log correlation</span><br>
+      <span class="kw">const</span> patterns = <span class="fn">analyzeFailures</span>({<br>
+      &nbsp;&nbsp;source: <span class="str">"production_logs"</span>,<br>
+      &nbsp;&nbsp;window: <span class="str">"last_24h"</span>,<br>
+      &nbsp;&nbsp;correlate: [<span class="str">"deploy_events"</span>, <span class="str">"config_changes"</span>],<br>
+      &nbsp;&nbsp;alert_on: <span class="str">"anomaly_score > 0.85"</span><br>
+      });<br><br>
+      <span class="cm">// Don't just find bugs — predict them</span><br>
+      <span class="kw">if</span> (patterns.<span class="fn">riskScore</span> > <span class="wr">HIGH</span>) {<br>
+      &nbsp;&nbsp;<span class="fn">blockDeploy</span>(<span class="str">"Quality gate failed"</span>);<br>
+      }
+    </div>
+  </div>
+
+  <div class="recipe r-green">
+    <div class="recipe-head">
+      <div class="r-icon green">🎯</div>
+      <div><div class="r-name">The Real Experience Test</div><div class="r-tag green">User-Centric Quality</div></div>
+    </div>
+    <div class="r-body">Testing how the system actually <strong>feels</strong> for the user — not just how the code runs in a vacuum. Core Web Vitals, perceived performance, and real interaction flows.</div>
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <span class="tip-text">Pro Tip: Run your tests on real devices with real network conditions. A test that passes on localhost with 0ms latency proves nothing about production.</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><hr></div>
+
+<!-- ===== RECIPE 04: SHIP IT ===== -->
+<section class="section" id="recipe4">
+  <div class="section-header">
+    <div class="section-badge purple">RECIPE 04</div>
+    <h2 class="section-title">Ship It — The Final Call</h2>
+    <p class="section-sub">AI finds the bugs. Humans decide if they're deal-breakers.</p>
+  </div>
+
+  <div class="recipe r-purple">
+    <div class="recipe-head">
+      <div class="r-icon purple">⚖️</div>
+      <div><div class="r-name">The Risk Masters Recipe</div><div class="r-tag purple">Decision Framework</div></div>
+    </div>
+    <div class="r-body"><strong>Context is the ultimate quality metric.</strong> Not every bug is a blocker. Not every green build is safe.</div>
+    <ul class="steps">
+      <li><span class="step-num purple">1</span><span><strong>Build a risk matrix.</strong> Severity x Probability x Blast Radius.</span></li>
+      <li><span class="step-num purple">2</span><span><strong>Understand business context.</strong> A login bug on launch day ≠ a tooltip bug on settings.</span></li>
+      <li><span class="step-num purple">3</span><span><strong>Document ship decisions.</strong> "We shipped with X because Y" builds institutional knowledge.</span></li>
+      <li><span class="step-num purple">4</span><span><strong>Automate the obvious, judge the ambiguous.</strong> AI handles regression — humans handle edge cases.</span></li>
+    </ul>
+  </div>
+
+  <div class="recipe r-orange">
+    <div class="recipe-head">
+      <div class="r-icon orange">🧭</div>
+      <div><div class="r-name">The Judgment Call</div><div class="r-tag orange">Under Pressure</div></div>
+    </div>
+    <div class="r-body">Understanding the <strong>stakes</strong>, the <strong>history</strong>, and the <strong>true cost</strong> of being wrong. This is where SDETs become leaders.</div>
+    <ul class="steps">
+      <li><span class="step-num orange">1</span><span>Always ask: "What's the worst that happens if this hits production?"</span></li>
+      <li><span class="step-num orange">2</span><span>Know your rollback strategy before you ship — not after things break.</span></li>
+      <li><span class="step-num orange">3</span><span>Build confidence through data, not gut feeling. Show metrics, not opinions.</span></li>
+    </ul>
+  </div>
+
+  <div class="quote">
+    <p>"Don't ask 'Can AI do this?' — Ask 'Why aren't we already using it?'"</p>
+    <div class="author">— The SDET Leadership Philosophy, TestMu AI</div>
+  </div>
+
+  <div class="recipe r-green">
+    <div class="recipe-head">
+      <div class="r-icon green">🚀</div>
+      <div><div class="r-name">The SDET Leadership Mindset</div><div class="r-tag green">Career Growth</div></div>
+    </div>
+    <div class="r-body">At TestMu AI, our engineers aren't just using AI — they're <strong>thinking in AI</strong>. Code written with LLMs. Tests designed with agents. The future is here.</div>
+    <ul class="steps">
+      <li><span class="step-num green">1</span><span><strong>Be AI-native,</strong> not just AI-assisted. Let AI be your teammate.</span></li>
+      <li><span class="step-num green">2</span><span><strong>Move at the speed of thought.</strong> Ship fast, learn fast, iterate.</span></li>
+      <li><span class="step-num green">3</span><span><strong>Be a leader who builds.</strong> Don't manage the shift — lead it.</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="section-divider"><hr></div>
+
+<!-- ===== RECIPE 05: CHEAT SHEET ===== -->
+<section class="section" id="recipe5">
+  <div class="section-header">
+    <div class="section-badge green">RECIPE 05</div>
+    <h2 class="section-title">Quick Reference Cheat Sheet</h2>
+    <p class="section-sub">Pin this to your desk. Live by it.</p>
+  </div>
+
+  <div class="recipe r-blue">
+    <div class="recipe-head">
+      <div class="r-icon blue">🛠️</div>
+      <div><div class="r-name">The SDET 2026 Toolkit</div><div class="r-tag blue">Must-Know Skills</div></div>
+    </div>
+    <ul class="checklist">
+      <li><span class="check pass">✓</span><span><strong>AI-Powered Test Generation</strong> — Use LLMs to generate test cases from specs/PRDs</span></li>
+      <li><span class="check pass">✓</span><span><strong>Log Intelligence</strong> — Structured logging, trace correlation, anomaly detection</span></li>
+      <li><span class="check pass">✓</span><span><strong>Self-Healing Tests</strong> — AI-driven locator strategies that adapt to UI changes</span></li>
+      <li><span class="check pass">✓</span><span><strong>Chaos Engineering</strong> — Fault injection, latency simulation, resilience testing</span></li>
+      <li><span class="check pass">✓</span><span><strong>Observability-Driven Testing</strong> — Tests that validate metrics, logs, and traces</span></li>
+      <li><span class="check pass">✓</span><span><strong>Risk-Based Test Prioritization</strong> — AI ranks which tests to run based on changes</span></li>
+      <li><span class="check pass">✓</span><span><strong>Production Monitoring as Testing</strong> — Synthetic monitoring, canary deployments</span></li>
+      <li><span class="check pass">✓</span><span><strong>API Contract Testing</strong> — Consumer-driven contracts with Pact or similar</span></li>
+    </ul>
+  </div>
+
+  <div class="recipe r-red">
+    <div class="recipe-head">
+      <div class="r-icon red">🚫</div>
+      <div><div class="r-name">Anti-Patterns to Avoid</div><div class="r-tag red">What NOT To Do</div></div>
+    </div>
+    <ul class="checklist">
+      <li><span class="check fail">✗</span><span>Trusting green CI dashboards without production validation</span></li>
+      <li><span class="check fail">✗</span><span>Writing tests that only work on localhost with zero latency</span></li>
+      <li><span class="check fail">✗</span><span>Measuring quality by test count instead of failure detection rate</span></li>
+      <li><span class="check fail">✗</span><span>Ignoring flaky tests — every flaky test is a hidden reliability problem</span></li>
+      <li><span class="check fail">✗</span><span>Testing in isolation — if tests don't talk to real services, they're lying</span></li>
+      <li><span class="check fail">✗</span><span>Waiting for QA phase — quality is everyone's job from commit #1</span></li>
+    </ul>
+  </div>
+
+  <div class="recipe r-green">
+    <div class="recipe-head">
+      <div class="r-icon green">☀️</div>
+      <div><div class="r-name">The Daily SDET Checklist</div><div class="r-tag green">Morning Routine</div></div>
+    </div>
+    <ul class="checklist">
+      <li><span class="check todo">☐</span><span>Check overnight test runs — any new failures or flaky patterns?</span></li>
+      <li><span class="check todo">☐</span><span>Review production error logs from last 12 hours</span></li>
+      <li><span class="check todo">☐</span><span>Check deployment pipeline health and build times</span></li>
+      <li><span class="check todo">☐</span><span>Review PRs for testability — can this change be tested effectively?</span></li>
+      <li><span class="check todo">☐</span><span>Update test coverage for yesterday's merged features</span></li>
+      <li><span class="check todo">☐</span><span>One thing to automate today that you did manually yesterday</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CTA / COMMUNITY ===== -->
+<section class="cta-section" id="community">
+  <div style="font-size: 60px; margin-bottom: 20px;">🤖</div>
+  <h2 class="cta-title">We're not adapting to the future —<br>we're <span class="grad">defining</span> it.</h2>
+  <p class="cta-desc">Modern SDETs don't just write test cases. They decode logs, spot hidden failures, and build intelligent quality systems powered by AI.</p>
+
+  <a href="https://chat.whatsapp.com/IfMhCuDKRn62bYDfzX6VsX" target="_blank" class="cta-card">
+    <span class="cta-icon">💬</span>
+    <div class="cta-text">
+      <div class="cta-heading">Join the TestMu AI Talent Community</div>
+      <div class="cta-link">chat.whatsapp.com/IfMhCuDKRn62bYDfzX6VsX</div>
+    </div>
+  </a>
+
+  <div class="cta-count"><span>800+</span> SDET professionals already inside</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <strong>The SDET Recipe Book — 2026 Edition</strong><br>
+  Curated by Prajesh & Shreyansh | TestMu AI<br>
+  Move fast. Set the bar.
+</footer>
+
+</body>
+</html>
